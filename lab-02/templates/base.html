@@ -1,0 +1,32 @@
+{% set ciphers = [('caesar', 'Caesar Cipher'), ('vigenere', 'Vigenere Cipher'), ('railfence', 'Rail Fence Cipher'), ('playfair', 'Playfair Cipher'), ('transposition', 'Transposition Cipher')] %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cryptography Lab{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=6) }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="HUTECH - Overview">
+      <img src="{{ url_for('static', filename='hutech-logo.png') }}" alt="HUTECH University" width="172" height="55">
+    </a>
+    <span class="site-title">Cryptography Lab</span>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <nav aria-label="Cipher navigation">
+        <a href="{{ url_for('home') }}" {% if not algorithm %}aria-current="page"{% endif %}>Overview</a>
+        {% for name, label in ciphers %}
+        <a href="{{ url_for(name) }}" {% if algorithm == name %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </aside>
+    <main id="main"{% if not algorithm %} class="overview-page"{% endif %}>{% block content %}{% endblock %}</main>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

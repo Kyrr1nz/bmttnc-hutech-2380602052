@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Advanced Information Security Lab{% endblock %}
+{% block content %}
+<h1>Advanced Information Security Lab</h1>
+<div class="cipher-grid">
+  {% for name, label in ciphers %}
+  <a class="cipher-card" href="{{ url_for(name) }}">
+    <h2>{{ label }}</h2>
+    <span aria-hidden="true">&rarr;</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
