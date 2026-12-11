@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "ECC - Lab 03",
+    "description": "Run requests in order. encrypt/sign save the ciphertext/signature for subsequent requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000/api"
+    },
+    {
+      "key": "ciphertext",
+      "value": ""
+    },
+    {
+      "key": "signature",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "generate_keys",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/ecc/generate_keys"
+      }
+    },
+    {
+      "name": "sign",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/ecc/sign",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"HUTECH University\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) { pm.collectionVariables.set(\"signature\", pm.response.json().signature); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "verify",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/ecc/verify",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"HUTECH University\",\n  \"signature\": \"{{signature}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
