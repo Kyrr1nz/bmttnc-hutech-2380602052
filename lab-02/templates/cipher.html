@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% set numeric_key = algorithm in ['caesar', 'railfence', 'transposition'] %}
+{% set letters_only = algorithm in ['caesar', 'playfair'] %}
+{% set key = request.form.get('inputKeyPlain', request.form.get('inputKeyCipher', '')) %}
+{% set plain_text = request.form.get('inputPlainText', result if operation == 'decrypt' else '') %}
+{% set cipher_text = request.form.get('inputCipherText', result if operation == 'encrypt' else '') %}
+{% block title %}{{ cipher_name }} | Cryptography Lab{% endblock %}
+{% block content %}
+<h1>{{ cipher_name }}</h1>
+{% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+<div class="forms">
+  <section class="panel" aria-labelledby="encryption-title">
+    <h2 id="encryption-title">Encryption</h2>
+    <form method="post" action="{{ '/encrypt' if algorithm == 'caesar' else '/' ~ algorithm ~ '/encrypt' }}">
+      <label for="plain-text">Plain text</label>
+      <textarea id="plain-text" name="inputPlainText" rows="5" placeholder="{{ 'Enter letters A-Z' if letters_only else 'Enter plain text' }}" spellcheck="false" required>{{ plain_text }}</textarea>
+      <label for="plain-key">Key{% if numeric_key %}<span id="plain-key-hint" class="key-hint">{{ '1 to 25' if algorithm == 'caesar' else 'Enter 3+ characters' }}</span>{% endif %}</label>
+      <input id="plain-key" name="inputKeyPlain" type="{{ 'number' if numeric_key else 'text' }}" value="{{ key }}" placeholder="{{ 'Enter a number' if numeric_key else 'Enter a keyword' }}" {% if numeric_key %}min="{{ 1 if algorithm == 'caesar' else 2 }}" step="1" aria-describedby="plain-key-hint" {% if algorithm == 'caesar' %}max="25"{% else %}data-text-key{% endif %}{% endif %} required>
+      <button type="submit">Encrypt</button>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="decryption-title">
+    <h2 id="decryption-title">Decryption</h2>
+    <form method="post" action="{{ '/decrypt' if algorithm == 'caesar' else '/' ~ algorithm ~ '/decrypt' }}">
+      <label for="cipher-text">Cipher text</label>
+      <textarea id="cipher-text" name="inputCipherText" rows="5" placeholder="{{ 'Enter letters A-Z' if letters_only else 'Enter cipher text' }}" spellcheck="false" required>{{ cipher_text }}</textarea>
+      <label for="cipher-key">Key{% if numeric_key %}<span id="cipher-key-hint" class="key-hint">{{ '1 to 25' if algorithm == 'caesar' else 'Enter 3+ characters' }}</span>{% endif %}</label>
+      <input id="cipher-key" name="inputKeyCipher" type="{{ 'number' if numeric_key else 'text' }}" value="{{ key }}" placeholder="{{ 'Enter a number' if numeric_key else 'Enter a keyword' }}" {% if numeric_key %}min="{{ 1 if algorithm == 'caesar' else 2 }}" step="1" aria-describedby="cipher-key-hint" {% if algorithm == 'caesar' %}max="25"{% else %}data-text-key{% endif %}{% endif %} required>
+      <button class="secondary" type="submit">Decrypt</button>
+    </form>
+  </section>
+</div>
+{% if result is defined %}
+<dialog id="result-notification" aria-labelledby="result-title" data-result="{{ result | tojson | forceescape }}" open>
+  <span class="success-mark" aria-hidden="true">&check;</span>
+  <h2 id="result-title">{{ 'Encryption complete' if operation == 'encrypt' else 'Decryption complete' }}</h2>
+  <pre id="result" tabindex="0">{{ result }}</pre>
+  <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+  <div class="notification-actions">
+    <form method="dialog"><button class="dismiss" type="submit">Close</button></form>
+    <button id="copy-result" type="button" autofocus>Copy result</button>
+  </div>
+</dialog>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if algorithm in ['railfence', 'transposition'] %}<script src="{{ url_for('static', filename='key-limits.js', v=1) }}" defer></script>{% endif %}
+{% if result is defined %}<script src="{{ url_for('static', filename='notifications.js', v=3) }}" defer></script>{% endif %}
+{% endblock %}
