@@ -1,0 +1,81 @@
+{
+  "method": "isolated Flask test_client, simulated expiry clock; no packets sent",
+  "results": [
+    {
+      "policy": "before_lockout",
+      "threshold": 100,
+      "incorrect_attempts": [
+        {
+          "attempt": 1,
+          "status": 401,
+          "milliseconds": 100.222
+        },
+        {
+          "attempt": 2,
+          "status": 401,
+          "milliseconds": 92.303
+        },
+        {
+          "attempt": 3,
+          "status": 401,
+          "milliseconds": 91.56
+        },
+        {
+          "attempt": 4,
+          "status": 401,
+          "milliseconds": 93.339
+        },
+        {
+          "attempt": 5,
+          "status": 401,
+          "milliseconds": 94.57
+        },
+        {
+          "attempt": 6,
+          "status": 401,
+          "milliseconds": 93.052
+        }
+      ],
+      "correct_password_immediately_after": 200,
+      "correct_password_after_301_seconds": 200
+    },
+    {
+      "policy": "after_lockout",
+      "threshold": 5,
+      "incorrect_attempts": [
+        {
+          "attempt": 1,
+          "status": 401,
+          "milliseconds": 94.501
+        },
+        {
+          "attempt": 2,
+          "status": 401,
+          "milliseconds": 92.765
+        },
+        {
+          "attempt": 3,
+          "status": 401,
+          "milliseconds": 92.481
+        },
+        {
+          "attempt": 4,
+          "status": 401,
+          "milliseconds": 92.704
+        },
+        {
+          "attempt": 5,
+          "status": 401,
+          "milliseconds": 91.925
+        },
+        {
+          "attempt": 6,
+          "status": 429,
+          "milliseconds": 0.916
+        }
+      ],
+      "correct_password_immediately_after": 429,
+      "correct_password_after_301_seconds": 200
+    }
+  ]
+}

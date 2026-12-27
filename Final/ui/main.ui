@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>VaultWindow</class>
+ <widget class="QMainWindow" name="VaultWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1080</width><height>810</height></rect></property>
+  <property name="windowTitle"><string>Secure File Vault - Đề 2</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <item><widget class="QLabel" name="titleLabel"><property name="text"><string>SECURE FILE VAULT</string></property><property name="styleSheet"><string>font-size:24px;font-weight:700;color:#164b83;padding:8px;</string></property></widget></item>
+    <item><widget class="QTabWidget" name="tabs">
+     <widget class="QWidget" name="keysTab"><attribute name="title"><string>1. Quản lý khóa</string></attribute>
+      <layout class="QVBoxLayout" name="keysLayout">
+       <item><widget class="QLabel" name="keyHelp"><property name="text"><string>Sinh khóa mới hoặc nhập tệp khóa riêng được bảo vệ bằng mật khẩu trước khi đăng nhập. RSA và Diffie-Hellman được tự cài đặt; ECC dùng cryptography.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+       <item><layout class="QHBoxLayout" name="keyButtons"><item><widget class="QComboBox" name="algorithmBox"><item><property name="text"><string>ECC P-256</string></property></item><item><property name="text"><string>RSA 3072</string></property></item></widget></item><item><widget class="QPushButton" name="generateButton"><property name="text"><string>Sinh và lưu khóa</string></property></widget></item><item><widget class="QPushButton" name="importButton"><property name="text"><string>Nhập khóa riêng</string></property></widget></item><item><widget class="QPushButton" name="exportButton"><property name="text"><string>Xuất khóa riêng</string></property></widget></item><item><widget class="QPushButton" name="publicButton"><property name="text"><string>Xuất khóa công khai</string></property></widget></item></layout></item>
+       <item><widget class="QLabel" name="fingerprintLabel"><property name="text"><string>Chưa nạp khóa.</string></property><property name="wordWrap"><bool>true</bool></property><property name="textInteractionFlags"><set>Qt::TextSelectableByMouse</set></property></widget></item>
+       <item><layout class="QHBoxLayout" name="signatureButtons"><item><widget class="QPushButton" name="signButton"><property name="text"><string>Ký tệp</string></property></widget></item><item><widget class="QPushButton" name="verifyButton"><property name="text"><string>Xác minh tệp + chữ ký</string></property></widget></item></layout></item>
+       <item><spacer name="keySpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>220</height></size></property></spacer></item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="accountTab"><attribute name="title"><string>2. Kết nối và tài khoản</string></attribute>
+      <layout class="QVBoxLayout" name="accountLayout">
+       <item><layout class="QFormLayout" name="accountForm">
+        <item row="0" column="0"><widget class="QLabel" name="urlLabel"><property name="text"><string>Địa chỉ HTTPS</string></property><property name="buddy"><cstring>urlEdit</cstring></property></widget></item><item row="0" column="1"><widget class="QLineEdit" name="urlEdit"><property name="text"><string>https://localhost:8443</string></property></widget></item>
+        <item row="1" column="0"><widget class="QLabel" name="caLabel"><property name="text"><string>Chứng chỉ tin cậy</string></property><property name="buddy"><cstring>caEdit</cstring></property></widget></item><item row="1" column="1"><widget class="QLineEdit" name="caEdit"><property name="text"><string>data/cert.pem</string></property></widget></item>
+        <item row="2" column="0"><widget class="QLabel" name="infoLabel"><property name="text"><string>Thông tin máy chủ</string></property><property name="buddy"><cstring>infoEdit</cstring></property></widget></item><item row="2" column="1"><widget class="QLineEdit" name="infoEdit"><property name="text"><string>data/server-info.json</string></property></widget></item>
+        <item row="3" column="0"><widget class="QLabel" name="userLabel"><property name="text"><string>Tên đăng nhập</string></property><property name="buddy"><cstring>usernameEdit</cstring></property></widget></item><item row="3" column="1"><widget class="QLineEdit" name="usernameEdit"><property name="maxLength"><number>32</number></property></widget></item>
+        <item row="4" column="0"><widget class="QLabel" name="passLabel"><property name="text"><string>Mật khẩu tài khoản</string></property><property name="buddy"><cstring>passwordEdit</cstring></property></widget></item><item row="4" column="1"><widget class="QLineEdit" name="passwordEdit"><property name="echoMode"><enum>QLineEdit::Password</enum></property><property name="maxLength"><number>256</number></property></widget></item>
+       </layout></item>
+       <item><widget class="QLabel" name="connectionHelp"><property name="text"><string>Sao chép cert.pem và server-info.json qua kênh tin cậy. Với máy ảo, URL và SAN chứng chỉ phải khớp IP/DNS. Không có chế độ bỏ qua xác thực TLS trên desktop.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+       <item><layout class="QHBoxLayout" name="accountButtons"><item><widget class="QPushButton" name="registerButton"><property name="text"><string>Đăng ký và đăng nhập</string></property></widget></item><item><widget class="QPushButton" name="loginButton"><property name="text"><string>Đăng nhập</string></property></widget></item><item><widget class="QPushButton" name="logoutButton"><property name="text"><string>Đăng xuất</string></property></widget></item></layout></item>
+       <item><widget class="QLabel" name="sessionLabel"><property name="text"><string>Chưa đăng nhập.</string></property></widget></item>
+       <item><spacer name="accountSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>160</height></size></property></spacer></item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="filesTab"><attribute name="title"><string>3. Kho tệp và chia sẻ</string></attribute>
+      <layout class="QVBoxLayout" name="filesLayout">
+       <item><layout class="QHBoxLayout" name="fileButtons"><item><widget class="QPushButton" name="refreshButton"><property name="text"><string>Làm mới</string></property></widget></item><item><widget class="QPushButton" name="uploadButton"><property name="text"><string>Mã hóa và tải lên</string></property></widget></item><item><widget class="QPushButton" name="downloadButton"><property name="text"><string>Tải về và kiểm tra</string></property></widget></item><item><widget class="QComboBox" name="transportBox"><item><property name="text"><string>socket</string></property></item><item><property name="text"><string>rest</string></property></item></widget></item></layout></item>
+       <item><widget class="QTableWidget" name="filesTable"><property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property><property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property><property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property><property name="columnCount"><number>4</number></property><column><property name="text"><string>ID tệp</string></property></column><column><property name="text"><string>Chủ tệp</string></property></column><column><property name="text"><string>Bản mã (byte)</string></property></column><column><property name="text"><string>Đã cấp quyền</string></property></column></widget></item>
+       <item><layout class="QHBoxLayout" name="sharingButtons"><item><widget class="QLineEdit" name="recipientEdit"><property name="placeholderText"><string>Tên người nhận / chủ tệp cần tin khóa</string></property><property name="maxLength"><number>32</number></property></widget></item><item><widget class="QPushButton" name="trustButton"><property name="text"><string>Tin khóa</string></property></widget></item><item><widget class="QPushButton" name="shareButton"><property name="text"><string>Chia sẻ</string></property></widget></item><item><widget class="QPushButton" name="revokeButton"><property name="text"><string>Thu hồi quyền</string></property></widget></item></layout></item>
+       <item><widget class="QLabel" name="revokeHelp"><property name="text"><string>Người nhận phải công bố khóa và xác minh fingerprint trước khi chia sẻ. Thu hồi chặn các lần tải sau; không xóa được bản sao hoặc khóa người nhận đã lưu.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="stegoTab"><attribute name="title"><string>4. Giấu tin PNG</string></attribute>
+      <layout class="QVBoxLayout" name="stegoLayout">
+       <item><widget class="QLabel" name="stegoHelp"><property name="text"><string>Giấu 1 bit trên mỗi kênh RGB, giữ nguyên alpha. Chỉ PNG; dung lượng xấp xỉ rộng × cao × 3 / 8 trừ 14 byte header. LSB có thể bị phát hiện, mất khi chỉnh ảnh và không thay thế mã hóa.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+       <item><widget class="QPlainTextEdit" name="watermarkEdit"><property name="placeholderText"><string>Nội dung watermark để giấu trong ảnh...</string></property></widget></item>
+       <item><layout class="QHBoxLayout" name="stegoButtons"><item><widget class="QPushButton" name="hideTextButton"><property name="text"><string>Giấu watermark</string></property></widget></item><item><widget class="QPushButton" name="hideBackupButton"><property name="text"><string>Giấu tệp khóa đã mã hóa</string></property></widget></item><item><widget class="QPushButton" name="extractButton"><property name="text"><string>Trích xuất ra tệp</string></property></widget></item></layout></item>
+      </layout>
+     </widget>
+    </widget></item>
+    <item><widget class="QLabel" name="logLabel"><property name="text"><string>Trạng thái</string></property></widget></item>
+    <item><widget class="QPlainTextEdit" name="statusLog"><property name="readOnly"><bool>true</bool></property><property name="maximumSize"><size><width>16777215</width><height>145</height></size></property></widget></item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

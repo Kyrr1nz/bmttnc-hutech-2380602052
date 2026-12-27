@@ -1,0 +1,144 @@
+{
+  "measured_at_utc": "2026-12-04T00:58:47.996511+00:00",
+  "python": "3.13.14",
+  "platform": "Linux 7.0.0-44-generic",
+  "logical_cpus": 8,
+  "cryptography": "51.0.0",
+  "keygen_repeats": 3,
+  "operation_repeats": 20,
+  "message_bytes": 47,
+  "rsa_pss_salt_bytes": 32,
+  "notes": "RSA arithmetic/Miller-Rabin/PSS are Python implementations; ECC uses native library code. Timings compare these implementations, not intrinsic algorithm speed. P-256 and RSA-3072 have about 128-bit classical strength (NIST SP 800-57 Part 1 Rev.5 Table 2). ECDSA DER length may vary.",
+  "results": [
+    {
+      "algorithm": "RSA-3072-self",
+      "key_bits": 3072,
+      "equivalent_security_bits": 128,
+      "public_spki_der_bytes": 422,
+      "signature_bytes": 384,
+      "keygen": {
+        "median_ms": 6343.894314,
+        "samples_ms": [
+          8561.753203,
+          3279.338329,
+          6343.894314
+        ]
+      },
+      "sign": {
+        "median_ms": 83.59164,
+        "samples_ms": [
+          84.2269,
+          84.951965,
+          84.665847,
+          84.180196,
+          87.517065,
+          81.817646,
+          81.75739,
+          81.042862,
+          82.206751,
+          81.416092,
+          81.496247,
+          81.169872,
+          82.434258,
+          82.218727,
+          86.869694,
+          83.003084,
+          84.236353,
+          90.823788,
+          89.487489,
+          88.114634
+        ]
+      },
+      "verify": {
+        "median_ms": 0.417017,
+        "samples_ms": [
+          0.538363,
+          0.490535,
+          0.449047,
+          0.40685,
+          0.422602,
+          0.407198,
+          0.403941,
+          0.450883,
+          0.468489,
+          0.417509,
+          0.404357,
+          0.416525,
+          0.403855,
+          0.409939,
+          0.412329,
+          0.402741,
+          0.476255,
+          0.531725,
+          0.488754,
+          0.407445
+        ]
+      }
+    },
+    {
+      "algorithm": "ECDSA-P256-library",
+      "key_bits": 256,
+      "equivalent_security_bits": 128,
+      "public_spki_der_bytes": 91,
+      "signature_bytes": 72,
+      "keygen": {
+        "median_ms": 0.037634,
+        "samples_ms": [
+          0.878809,
+          0.037634,
+          0.022428
+        ]
+      },
+      "sign": {
+        "median_ms": 0.030764,
+        "samples_ms": [
+          3.217941,
+          0.047207,
+          0.032953,
+          0.031519,
+          0.030983,
+          0.031133,
+          0.03057,
+          0.030438,
+          0.030715,
+          0.030847,
+          0.030849,
+          0.030487,
+          0.030741,
+          0.030496,
+          0.030787,
+          0.030457,
+          0.030505,
+          0.030562,
+          0.030847,
+          0.030716
+        ]
+      },
+      "verify": {
+        "median_ms": 0.084656,
+        "samples_ms": [
+          0.131851,
+          0.091397,
+          0.083259,
+          0.150123,
+          0.146453,
+          0.086054,
+          0.08164,
+          0.080829,
+          0.08073,
+          0.080528,
+          0.094065,
+          0.088453,
+          0.081384,
+          0.089672,
+          0.162378,
+          0.095348,
+          0.082011,
+          0.080564,
+          0.080327,
+          0.080551
+        ]
+      }
+    }
+  ]
+}

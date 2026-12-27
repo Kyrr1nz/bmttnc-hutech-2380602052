@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor Owner
+    participant Client as Desktop client
+    participant HTTPS as Flask HTTPS API
+    participant Server as DH socket server
+    participant DB as Ciphertext storage
+    Owner->>Client: Unlock private keys locally
+    Client->>HTTPS: Login over verified TLS
+    HTTPS-->>Client: Expiring opaque bearer token
+    Client->>Client: Random file key and 8-byte nonce prefix
+    Client->>Client: AES-GCM chunks, encrypted metadata, sign manifest
+    Client->>Client: Wrap file key to owner's public key
+    Client->>Server: Ephemeral DH public key and random nonce
+    Server-->>Client: Ephemeral DH public key, nonce, signed transcript
+    Client->>Client: Verify pinned server identity, derive directional keys
+    Client->>Server: Token inside authenticated encrypted channel
+    Client->>Server: Signed manifest and encrypted owner envelope
+    Server->>Server: Verify signature, quota and ACL
+    loop Each chunk
+        Client->>Server: Session-encrypted ciphertext chunk
+        Server->>DB: Store file ciphertext and verify SHA-256
+    end
+    Client->>Server: Finish upload
+    Server->>DB: Verify complete chunk set, mark ready, audit
+    Server-->>Client: File UUID

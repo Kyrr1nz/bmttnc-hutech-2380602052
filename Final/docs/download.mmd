@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor User
+    participant Client as Recipient desktop
+    participant API as HTTPS API
+    participant Server as Authenticated DH socket
+    participant Disk as Local destination
+    User->>Client: Select file UUID and destination
+    Client->>Server: Pinned signed DH handshake, bearer token
+    Client->>Server: Request manifest and recipient envelope
+    Server->>Server: Check current ACL and token expiry
+    Server-->>Client: Signed manifest, signed grant, wrapped key
+    Client->>API: Get owner's public key over verified TLS
+    Client->>Client: Compare pinned owner fingerprint
+    Client->>Client: Verify signatures and unwrap key locally
+    loop Each chunk
+        Client->>Server: Request chunk index
+        Server->>Server: Check ACL again for this chunk
+        Server-->>Client: Encrypted chunk
+        Client->>Client: Verify chunk hash, GCM tag, index/count AAD
+        Client->>Disk: Write private temporary file
+    end
+    Client->>Client: Verify complete plaintext SHA-256 and size
+    alt All checks pass
+        Client->>Disk: Atomically publish destination
+        Client-->>User: Verified download
+    else Any check fails
+        Client->>Disk: Remove temporary file, preserve old destination
+        Client-->>User: Integrity warning
+    end

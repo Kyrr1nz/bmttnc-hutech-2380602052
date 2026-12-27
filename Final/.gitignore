@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+data-*/
+lab-http-data/
+client-data/
+lab-output/
+*.vaultkey
+*.part
