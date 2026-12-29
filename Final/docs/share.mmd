@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor Owner
+    participant Client as Owner desktop
+    participant API as HTTPS server
+    participant Recipient as Recipient desktop
+    Owner->>Client: Choose file and recipient
+    Client->>API: Fetch recipient public bundle
+    Client->>Client: Compare fingerprint confirmed outside the server
+    Client->>API: Fetch own encrypted envelope and current ACL version
+    Client->>Client: Unwrap file key locally
+    Client->>Client: Wrap same file key for recipient using RSA-OAEP or ECDH
+    Client->>Client: Sign grant bound to file, recipient, key ID and ACL version
+    Client->>API: Signed grant and wrapped key
+    API->>API: Verify owner signature, authorize, increment ACL version, audit
+    API-->>Recipient: Grant becomes visible on next list/download
+    Recipient->>Recipient: Unwrap with own private key, verify owner signature
+    Owner->>Client: Revoke recipient
+    Client->>API: Signed revoke with current ACL version
+    API->>API: Remove grant, increment version, audit
+    API-->>Recipient: Reject subsequent chunk requests
+    Note over Owner,Recipient: Previously downloaded copies and cached file keys cannot be erased
